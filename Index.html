@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurasix Experience - Monte seu Pacote</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #6a0dad;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+    h2 {
+      color: #6a0dad;
+    }
+    .package {
+      background: white;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .items label {
+      display: block;
+      margin: 5px 0;
+    }
+    #summary {
+      background: #fffae6;
+      padding: 15px;
+      margin: 20px auto;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #6a0dad;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #4b006e;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aurasix Experience</h1>
+    <p>Monte seu pacote personalizado!</p>
+  </header>
+
+  <!-- Pacotes -->
+  <div class="package">
+    <h2>🎂 Festa de Aniversário</h2>
+    <div class="items">
+      <label><input type="checkbox" value="Bolo de aniversário" data-price="50"> Bolo de aniversário - R$50</label>
+      <label><input type="checkbox" value="Bife" data-price="40"> Bife - R$40</label>
+      <label><input type="checkbox" value="Bebidas" data-price="30"> Bebidas - R$30</label>
+      <label><input type="checkbox" value="Decoração básica" data-price="60"> Decoração básica - R$60</label>
+      <label><input type="checkbox" value="Lembrancinhas" data-price="20"> Lembrancinhas - R$20</label>
+    </div>
+  </div>
+
+  <div class="package">
+    <h2>🥳 Confraternização</h2>
+    <div class="items">
+      <label><input type="checkbox" value="Pizzas variadas" data-price="40"> Pizzas variadas - R$40</label>
+      <label><input type="checkbox" value="Drinks" data-price="35"> Drinks - R$35</label>
+      <label><input type="checkbox" value="Música ambiente" data-price="25"> Música ambiente - R$25</label>
+      <label><input type="checkbox" value="Mesas e cadeiras" data-price="50"> Mesas e cadeiras - R$50</label>
+    </div>
+  </div>
+
+  <div class="package">
+    <h2>🎉 Comemoração Especial</h2>
+    <div class="items">
+      <label><input type="checkbox" value="Doces e sobremesas" data-price="30"> Doces e sobremesas - R$30</label>
+      <label><input type="checkbox" value="Saladas e pratos leves" data-price="35"> Saladas e pratos leves - R$35</label>
+      <label><input type="checkbox" value="Flores na decoração" data-price="20"> Flores na decoração - R$20</label>
+      <label><input type="checkbox" value="Fotógrafo" data-price="100"> Fotógrafo - R$100</label>
+    </div>
+  </div>
+
+  <div class="package">
+    <h2>👫 Reunião entre Amigos</h2>
+    <div class="items">
+      <label><input type="checkbox" value="Lanches" data-price="30"> Lanches - R$30</label>
+      <label><input type="checkbox" value="Bebidas" data-price="25"> Bebidas - R$25</label>
+      <label><input type="checkbox" value="Jogos e entretenimento" data-price="20"> Jogos e entretenimento - R$20</label>
+      <label><input type="checkbox" value="Playlist personalizada" data-price="15"> Playlist personalizada - R$15</label>
+    </div>
+  </div>
+
+  <div class="package">
+    <h2>💃 Baladinha</h2>
+    <div class="items">
+      <label><input type="checkbox" value="Drinks variados" data-price="40"> Drinks variados - R$40</label>
+      <label><input type="checkbox" value="Luzes e decoração moderna" data-price="50"> Luzes e decoração moderna - R$50</label>
+      <label><input type="checkbox" value="DJ ou playlist animada" data-price="80"> DJ ou playlist animada - R$80</label>
+      <label><input type="checkbox" value="Espaço para dança" data-price="30"> Espaço para dança - R$30</label>
+    </div>
+  </div>
+
+  <div class="package">
+    <h2>🎊 Festas em Datas Especiais</h2>
+    <div class="items">
+      <label><input type="checkbox" value="Tema da data" data-price="40"> Tema da data (Natal, Halloween...) - R$40</label>
+      <label><input type="checkbox" value="Doces e bolo temático" data-price="50"> Doces e bolo temático - R$50</label>
+      <label><input type="checkbox" value="Decoração temática" data-price="60"> Decoração temática - R$60</label>
+      <label><input type="checkbox" value="Brindes ou lembrancinhas" data-price="20"> Brindes ou lembrancinhas - R$20</label>
+    </div>
+  </div>
+
+  <!-- Resumo -->
+  <div id="summary">
+    <h2>Resumo do seu pacote:</h2>
+    <ul id="selectedItems">
+      <li>Nenhum item selecionado ainda.</li>
+    </ul>
+    <p><strong>Total: R$<span id="totalPrice">0</span></strong></p>
+    <button onclick="finalizarPedido()">Finalizar Pedido</button>
+  </div>
+
+  <script>
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    const selectedItems = document.getElementById('selectedItems');
+    const totalPriceEl = document.getElementById('totalPrice');
+
+    function updateSummary() {
+      const selected = Array.from(checkboxes)
+        .filter(cb => cb.checked)
+        .map(cb => ({name: cb.value, price: Number(cb.dataset.price)}));
+
+      if (selected.length === 0) {
+        selectedItems.innerHTML = '<li>Nenhum item selecionado ainda.</li>';
+        totalPriceEl.textContent = '0';
+      } else {
+        selectedItems.innerHTML = selected.map(item => `<li>${item.name} - R$${item.price}</li>`).join('');
+        const total = selected.reduce((sum, item) => sum + item.price, 0);
+        totalPriceEl.textContent = total;
+      }
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateSummary));
+
+    function finalizarPedido() {
+      const items = Array.from(checkboxes)
+        .filter(cb => cb.checked)
+        .map(cb => `${cb.value} - R$${cb.dataset.price}`);
+
+      if(items.length === 0){
+        alert("Selecione ao menos um item antes de finalizar!");
+      } else {
+        const total = items.reduce((sum, item) => sum + Number(item.split('R$')[1]), 0);
+        alert("Pedido finalizado com sucesso!\n\nItens selecionados:\n" + items.join("\n") + `\n\nTotal: R$${total}`);
+      }
+    }
+  </script>
+</body>
+</html>
